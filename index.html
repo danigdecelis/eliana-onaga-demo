@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design by Eliana Onaga - Diseño de Interiores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --terracotta: #C4785A;
+      --terracotta-dark: #A8614A;
+      --terracotta-pale: rgba(196, 120, 90, 0.1);
+      --sand: #E8D5C0;
+      --sand-light: #F5EDE0;
+      --sand-pale: #FAF5EE;
+      --sage: #8A9E8C;
+      --sage-light: rgba(138, 158, 140, 0.15);
+      --warm-white: #FDFAF6;
+      --dark-warm: #2B2420;
+      --text-dark: #3A2E28;
+      --text-body: #7A6A60;
+      --text-muted: #B0A090;
+      --border: rgba(196, 120, 90, 0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      background: var(--warm-white);
+      color: var(--text-body);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(253, 250, 246, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-dark);
+    }
+
+    .nav-logo em {
+      display: block;
+      font-style: italic;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+      font-weight: 300;
+      color: var(--terracotta);
+      text-transform: none;
+      line-height: 1;
+    }
+
+    .nav-cta {
+      background: var(--terracotta);
+      color: var(--warm-white);
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 11px 24px;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .nav-cta:hover {
+      background: var(--terracotta-dark);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: var(--sand-light);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      padding: 60px 5% 60px 5%;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 5vw, 70px);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--text-dark);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-body);
+      margin-bottom: 44px;
+      max-width: 420px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 300px;
+    }
+
+    .btn-terra {
+      background: var(--terracotta);
+      color: var(--warm-white);
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 16px 32px;
+      border-radius: 2px;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.25s;
+    }
+
+    .btn-terra:hover {
+      background: var(--terracotta-dark);
+    }
+
+    .btn-outline-terra {
+      background: transparent;
+      color: var(--terracotta);
+      border: 1px solid var(--terracotta);
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 16px 32px;
+      border-radius: 2px;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.25s;
+    }
+
+    .btn-outline-terra:hover {
+      background: var(--terracotta-pale);
+    }
+
+    .hero-right {
+      height: 100%;
+      min-height: 600px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      padding: 20px 5% 0 16px;
+    }
+
+    .hero-img {
+      background: var(--sand);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-img.tall {
+      grid-row: span 2;
+    }
+
+    .hero-img-lbl {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: rgba(58,46,40,0.4);
+    }
+
+    /* STATS */
+    .stats {
+      background: var(--dark-warm);
+      padding: 32px 5%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-i {
+      text-align: center;
+      padding: 10px 16px;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-i:last-child { border-right: none; }
+
+    .stat-n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--sand);
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-l {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      display: block;
+      margin-top: 6px;
+    }
+
+    /* SECTIONS */
+    section { padding: 80px 5%; }
+
+    .s-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 16px;
+    }
+
+    .s-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 300;
+      color: var(--text-dark);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .s-title em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .s-desc {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-body);
+      max-width: 580px;
+      margin-bottom: 52px;
+    }
+
+    /* SERVICIOS */
+    .servicios {
+      background: var(--warm-white);
+    }
+
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .svc-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: all 0.3s;
+      background: var(--warm-white);
+    }
+
+    .svc-card:hover {
+      border-color: var(--terracotta);
+      box-shadow: 0 12px 48px rgba(196, 120, 90, 0.12);
+      transform: translateY(-6px);
+    }
+
+    .svc-img {
+      height: 200px;
+      background: var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .svc-img-emoji {
+      font-size: 48px;
+      opacity: 0.6;
+    }
+
+    .svc-body {
+      padding: 28px;
+    }
+
+    .svc-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .svc-desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-body);
+    }
+
+    /* PROCESO */
+    .proceso {
+      background: var(--sand-pale);
+    }
+
+    .proceso-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      position: relative;
+    }
+
+    .proceso-flow::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(to right, var(--terracotta), var(--sand));
+    }
+
+    .pf-step {
+      text-align: center;
+      padding: 12px;
+    }
+
+    .pf-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--terracotta);
+      background: var(--warm-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pf-num span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
+    .pf-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .pf-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-body);
+    }
+
+    /* PORTFOLIO STRIP */
+    .portfolio {
+      background: var(--dark-warm);
+      padding: 80px 5%;
+    }
+
+    .portfolio .s-label { color: var(--sand); }
+    .portfolio .s-title { color: var(--warm-white); }
+    .portfolio .s-title em { color: var(--sand); }
+    .portfolio .s-desc { color: rgba(255,255,255,0.5); }
+
+    .port-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .port-item {
+      aspect-ratio: 4/3;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(232, 213, 192, 0.15);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .port-item:hover {
+      border-color: rgba(196, 120, 90, 0.4);
+    }
+
+    .port-item:first-child {
+      grid-column: span 2;
+    }
+
+    .port-lbl {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: rgba(232, 213, 192, 0.3);
+    }
+
+    /* ESTILO */
+    .estilo {
+      background: var(--warm-white);
+    }
+
+    .estilo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .estilo-card {
+      background: var(--sand-pale);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 36px;
+      transition: all 0.25s;
+    }
+
+    .estilo-card:hover {
+      border-color: var(--terracotta);
+      box-shadow: 0 4px 24px var(--terracotta-pale);
+    }
+
+    .estilo-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .estilo-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .estilo-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-body);
+    }
+
+    /* TESTIMONIOS */
+    .testimonios {
+      background: var(--sand-light);
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .testi-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 32px;
+    }
+
+    .testi-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--terracotta);
+      line-height: 1;
+      margin-bottom: 12px;
+      opacity: 0.4;
+    }
+
+    .testi-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+
+    .testi-name {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .testi-loc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--sand-light);
+      border-top: 1px solid var(--border);
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    .cta-section .s-label { text-align: center; display: block; }
+
+    .cta-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 300;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+
+    .cta-section h2 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .cta-section p {
+      font-size: 15px;
+      color: var(--text-body);
+      margin-bottom: 40px;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+
+    .cta-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--terracotta);
+      color: var(--warm-white);
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 18px 40px;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .cta-wa:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark-warm);
+      padding: 40px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-logo em {
+      display: block;
+      font-style: italic;
+      font-size: 20px;
+      letter-spacing: 0;
+      color: var(--sand);
+      text-transform: none;
+    }
+
+    .footer-text {
+      font-size: 11px;
+      color: rgba(255,255,255,0.25);
+      text-align: center;
+    }
+
+    .footer-wa {
+      font-size: 13px;
+      color: var(--terracotta);
+      text-decoration: none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat-i:nth-child(2) { border-right: none; }
+      .svc-grid { grid-template-columns: 1fr; }
+      .proceso-flow { grid-template-columns: repeat(2, 1fr); }
+      .proceso-flow::before { display: none; }
+      .port-grid { grid-template-columns: 1fr; }
+      .port-item:first-child { grid-column: span 1; }
+      .estilo-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      Design by
+      <em>Eliana Onaga</em>
+    </div>
+    <a href="https://wa.me/595994481972" class="nav-cta" target="_blank">Hablemos</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Diseño de Interiores en Asuncion</div>
+      <h1>Espacios que<br>reflejan<br><em>quien sos</em></h1>
+      <p class="hero-desc">
+        Transformamos tus espacios en ambientes que equilibran estetica, funcionalidad y personalidad.
+        Cada proyecto es una historia unica, pensada desde el primer trazo hasta el ultimo detalle.
+      </p>
+      <div class="hero-btns">
+        <a href="https://wa.me/595994481972" class="btn-terra" target="_blank">Consultar Proyecto</a>
+        <a href="#servicios" class="btn-outline-terra">Ver Servicios</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img tall">
+        <span class="hero-img-lbl">Living</span>
+      </div>
+      <div class="hero-img">
+        <span class="hero-img-lbl">Dormitorio</span>
+      </div>
+      <div class="hero-img">
+        <span class="hero-img-lbl">Cocina</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-i">
+      <span class="stat-n">+120</span>
+      <span class="stat-l">Proyectos realizados</span>
+    </div>
+    <div class="stat-i">
+      <span class="stat-n">8+</span>
+      <span class="stat-l">Anos de experiencia</span>
+    </div>
+    <div class="stat-i">
+      <span class="stat-n">4.3K</span>
+      <span class="stat-l">Seguidores en IG</span>
+    </div>
+    <div class="stat-i">
+      <span class="stat-n">100%</span>
+      <span class="stat-l">Proyectos con seguimiento</span>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section class="servicios" id="servicios">
+    <div class="s-label">Servicios</div>
+    <h2 class="s-title">Cada espacio tiene<br>su <em>historia</em></h2>
+    <p class="s-desc">Desde la conceptualizacion hasta la entrega final, acompañamos cada etapa del proyecto con atencion al detalle y sensibilidad estetica.</p>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-img"><div class="svc-img-emoji">🏠</div></div>
+        <div class="svc-body">
+          <div class="svc-title">Diseño Residencial</div>
+          <p class="svc-desc">Living, dormitorios, cocinas y baños. Creamos hogares que se sienten tuyos desde el primer dia, con materiales naturales y paletas calidads.</p>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-img"><div class="svc-img-emoji">🏢</div></div>
+        <div class="svc-body">
+          <div class="svc-title">Espacios Comerciales</div>
+          <p class="svc-desc">Estudios profesionales, consultorios, boutiques y oficinas. Diseñamos ambientes que transmiten la identidad de tu marca y generan experiencias.</p>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-img"><div class="svc-img-emoji">✏️</div></div>
+        <div class="svc-body">
+          <div class="svc-title">Asesoria y Conceptualizacion</div>
+          <p class="svc-desc">Si ya tenes un espacio y no sabes como transformarlo. Te ayudamos a visualizar posibilidades, elegir materiales y definir paletas de color con seguridad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="proceso">
+    <div class="s-label">Metodologia</div>
+    <h2 class="s-title">Nuestro proceso de <em>diseño</em></h2>
+    <div class="proceso-flow">
+      <div class="pf-step">
+        <div class="pf-num"><span>1</span></div>
+        <div class="pf-title">Escuchar</div>
+        <p class="pf-desc">Entendemos tu vision, estilo de vida y necesidades antes de comenzar cualquier boceto.</p>
+      </div>
+      <div class="pf-step">
+        <div class="pf-num"><span>2</span></div>
+        <div class="pf-title">Conceptualizar</div>
+        <p class="pf-desc">Moodboards, renders y propuestas que traducen tu esencia en un lenguaje visual concreto.</p>
+      </div>
+      <div class="pf-step">
+        <div class="pf-num"><span>3</span></div>
+        <div class="pf-title">Desarrollar</div>
+        <p class="pf-desc">Planimetrias, especificaciones de materiales y coordinacion de proveedores. Todo bajo control.</p>
+      </div>
+      <div class="pf-step">
+        <div class="pf-num"><span>4</span></div>
+        <div class="pf-title">Entregar</div>
+        <p class="pf-desc">Supervisamos la ejecucion y entregamos el espacio terminado, exactamente como lo imaginaste.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="portfolio">
+    <div class="s-label">Proyectos</div>
+    <h2 class="s-title">Espacios que <em>transformamos</em></h2>
+    <p class="s-desc">Una seleccion de proyectos donde cada decision de diseño responde a las personas que los habitan.</p>
+    <div class="port-grid">
+      <div class="port-item"><span class="port-lbl">Living organico, Asuncion</span></div>
+      <div class="port-item"><span class="port-lbl">Suite principal</span></div>
+      <div class="port-item"><span class="port-lbl">Cocina abierta</span></div>
+      <div class="port-item"><span class="port-lbl">Home office</span></div>
+      <div class="port-item"><span class="port-lbl">Estudio boutique</span></div>
+    </div>
+  </section>
+
+  <!-- ESTILO -->
+  <section class="estilo">
+    <div class="s-label">Filosofia</div>
+    <h2 class="s-title">Diseño que <em>habla</em></h2>
+    <p class="s-desc">Cada proyecto refleja una vision estetica donde la naturaleza, la calidez y la funcionalidad conviven en armonia.</p>
+    <div class="estilo-grid">
+      <div class="estilo-card">
+        <div class="estilo-icon">🌿</div>
+        <div class="estilo-title">Diseno Biofilico</div>
+        <p class="estilo-desc">Integramos elementos naturales, texturas organicas y luz natural para crear espacios que calman y equilibran. Plantas, madera, piedra y lino como protagonistas.</p>
+      </div>
+      <div class="estilo-card">
+        <div class="estilo-icon">🎨</div>
+        <div class="estilo-title">Paletas Calidas y Neutras</div>
+        <p class="estilo-desc">Beiges, terracotas, ocres y blancos rotos. Colores que envejecen bien y crean fondos perfectos para que las personas y sus historias sean el foco del espacio.</p>
+      </div>
+      <div class="estilo-card">
+        <div class="estilo-icon">⚖️</div>
+        <div class="estilo-title">Funcionalidad Sin Sacrificio</div>
+        <p class="estilo-desc">Belleza y practicidad en perfecta tension. Cada pieza cumple un proposito, cada espacio fluye. El lujo esta en la coherencia, no en el exceso.</p>
+      </div>
+      <div class="estilo-card">
+        <div class="estilo-icon">🤝</div>
+        <div class="estilo-title">Proceso Colaborativo</div>
+        <p class="estilo-desc">No diseñamos para vos, diseñamos con vos. Tu historia, tus rutinas y tus gustos son la materia prima de cada proyecto. El resultado final siempre debe sorprenderte.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="testimonios">
+    <div class="s-label">Clientes</div>
+    <h2 class="s-title">Voces de quienes ya <em>transformaron</em> sus espacios</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-mark">"</div>
+        <p class="testi-text">Eliana entendio exactamente lo que queriamos sin que supieramos como explicarlo. El living nuevo se siente como siempre debio haber sido.</p>
+        <div class="testi-name">Gabriela y Lucas</div>
+        <div class="testi-loc">Diseño residencial, Asuncion</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-mark">"</div>
+        <p class="testi-text">El antes y el despues de mi consultorio es abismal. Los pacientes lo notan inmediatamente y me dicen que se sienten mas tranquilos desde que entraron.</p>
+        <div class="testi-name">Dra. M. Benitez</div>
+        <div class="testi-loc">Consultorio medico, Asuncion</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-mark">"</div>
+        <p class="testi-text">Contraté solo la asesoria y termino siendo el mejor dinero que invirti en mi departamento. Me ahorre meses de dudas y errores costosos.</p>
+        <div class="testi-name">Andres P.</div>
+        <div class="testi-loc">Asesoria de interiores</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <span class="s-label">Empezamos cuando quieras</span>
+    <h2>Tu espacio ideal esta<br>a <em>una conversacion</em></h2>
+    <p>Contanos sobre tu proyecto, tus gustos y lo que querés lograr. Te respondemos en menos de 24 horas.</p>
+    <a href="https://wa.me/595994481972" class="cta-wa" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Consultar por WhatsApp
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      Design by
+      <em>Eliana Onaga</em>
+    </div>
+    <div class="footer-text">© 2026 Design by Eliana Onaga. Asuncion, Paraguay.</div>
+    <a href="https://wa.me/595994481972" class="footer-wa" target="_blank">+595 994 481 972</a>
+  </footer>
+
+</body>
+</html>
